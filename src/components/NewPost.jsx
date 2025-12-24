@@ -1,8 +1,12 @@
 import classes from "./NewPost.module.css";
+import { useContext } from "react";
+import { ModalContext } from "../context/modal-context";
 
-function NewPost({ changeBodyHandler }) {
+function NewPost({ changeBodyHandler, submitPost }) {
+  const { toggleModal } = useContext(ModalContext);
+
   return (
-    <form className={classes.form}>
+    <form className={classes.form} onSubmit={submitPost}>
       <p>
         <label htmlFor="body">Text</label>
         <textarea
@@ -22,6 +26,13 @@ function NewPost({ changeBodyHandler }) {
           name="author"
           onChange={changeBodyHandler}
         />
+      </p>
+
+      <p className={classes.actions}>
+        <button type="button" onClick={toggleModal}>
+          Cancel
+        </button>
+        <button>Submit</button>
       </p>
     </form>
   );

@@ -1,9 +1,15 @@
 import PostList from "./components/PostList";
+import MainHeader from "./components/MainHeader";
+import { ModalProvider } from "./context/modal-context";
+
 function App() {
   return (
-    <main>
-      <PostList></PostList>
-    </main>
+    <ModalProvider>
+      <MainHeader></MainHeader>
+      <main>
+        <PostList></PostList>
+      </main>
+    </ModalProvider>
   );
 }
 
